@@ -70,5 +70,11 @@
     "category": "Música",
     "description": "Cadenas de Markov para todos!!",
     "link": "https://carrilion.jape.com.ar"
+  },
+  {
+    "text": "CarriGraph",
+    "category": "Música",
+    "description": "Música generativa conectando nodos: patrones, escalas, voces y efectos. Se puede probar sin cuenta.",
+    "link": "https://carrigraph.jape.com.ar"
   }
 ]
