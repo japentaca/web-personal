@@ -1,4 +1,4 @@
-import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+// Sin three: este modulo carga con la intro. La geometria 3D la arma la escena (buildGeometry).
 import { visitorCounterEl } from './dom.js';
 
 const visitorTickerMs = 2000;
@@ -23,18 +23,7 @@ function updateActiveVisitorTextGeometry() {
         return;
     }
 
-    const geometry = new TextGeometry(formatVisitorText(), {
-        font: activeVisitorTextState.font,
-        size: activeVisitorTextState.size,
-        depth: activeVisitorTextState.depth,
-        curveSegments: 10,
-        bevelEnabled: false
-    });
-    geometry.computeBoundingBox();
-    const bb = geometry.boundingBox;
-    const width = bb ? (bb.max.x - bb.min.x) : 0;
-    geometry.translate(-width / 2, 0, 0);
-
+    const geometry = activeVisitorTextState.buildGeometry(formatVisitorText());
     const oldGeometry = activeVisitorTextState.mesh.geometry;
     activeVisitorTextState.mesh.geometry = geometry;
     oldGeometry.dispose();
@@ -103,6 +92,7 @@ export function setIntroCounterVisible(visible) {
 }
 
 // Texto 3D del contador dentro de la escena (se regenera en cada tick).
+// state: { mesh, buildGeometry(text) -> BufferGeometry centrada }
 export function setActiveVisitorText(state) {
     activeVisitorTextState = state;
 }

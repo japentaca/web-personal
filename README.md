@@ -7,10 +7,11 @@ Sitio web personal estatico con una portada principal y recursos visuales livian
 - `index.html`: portada principal (solo HTML; carga `css/main.css` y `js/main.js`)
 - `css/main.css`: estilos de la portada
 - `js/`: modulos ES de la portada (Three.js desde jsDelivr via importmap)
-  - `main.js`: punto de entrada; carga links, arranca la intro y conecta el corazon
+  - `main.js`: punto de entrada; carga links, arranca la intro y conecta el corazon. No importa three de forma estatica: pide `heart-preview.js` enseguida y `scene.js` con `import()` en ocioso o al click
   - `dom.js`: referencias a elementos del DOM
   - `links.js`: carga y validacion de `assets/links.json`
-  - `intro.js`: lluvia matrix, estela del cursor, lens flare y corazon 3D de la intro
+  - `intro.js`: lluvia matrix, estela del cursor, lens flare y corazon 2D sin WebGL (sin three)
+  - `heart-preview.js`: corazon 3D de la intro (hasta su primer cuadro se ve el corazon de CSS de `.heart-preview`)
   - `visitor-counter.js`: contador de visitas (HTML y texto 3D)
   - `transitions.js`: overlay dial-up y transicion iris de estrellas
   - `scene.js`: escena 3D principal (carteles, video, animacion)

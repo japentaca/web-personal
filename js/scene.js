@@ -4,9 +4,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { intro, sceneRoot, heartTrigger, linksNav } from './dom.js';
 import { playDialupOverlay, playStarIrisTransition } from './transitions.js';
-import { initIntroHeartPreview } from './intro.js';
+import { stopHeartPreview, resumeHeartPreview } from './heart-preview.js';
 import { crtShader, createVideoChromaMaterial, createPlasmaMaterial } from './shaders.js';
-import { loadThreeTextFont, createThreeText, createHeartShape } from './meshes.js';
+import { loadThreeTextFont, createThreeText, createTextGeometry, createHeartShape } from './meshes.js';
 import { createSignTexture, createDescriptionTexture } from './textures.js';
 import { forgetScene, rememberScene, rememberedCategory, groupLinks } from './links.js';
 import { reducedMotion } from './motion.js';
@@ -24,17 +24,16 @@ const cinematic = {
 };
 
 let linksPromise = Promise.resolve([]);
-let stopIntroHeartPreview = () => {};
 let introHooks = { onSceneShown() {}, onIntroShown() {} };
 // Coincide con la transition de opacidad de #intro (css/main.css).
 const introFadeMs = 700;
 
-// Recibe la promesa de los links (se resuelve en paralelo a la intro) y arranca el corazon 3D.
+// Recibe la promesa de los links (se resuelve en paralelo a la intro).
 // hooks.onSceneShown / onIntroShown: pausar / reanudar animaciones propias de la intro.
+// El corazon 3D de la intro lo arranca main.js (heart-preview.js), sin esperar a este modulo.
 export function setupReveal(promise, hooks = {}) {
     linksPromise = promise;
     introHooks = { ...introHooks, ...hooks };
-    stopIntroHeartPreview = initIntroHeartPreview(heartTrigger);
 
     // Precarga el cielo cuando la intro esta ociosa, asi ya esta en cache al clickear el corazon.
     if (useCubemap) {
@@ -280,9 +279,7 @@ export async function runReveal({ fast = false } = {}) {
     panelAssets.push(visitor.material);
     setActiveVisitorText({
         mesh: visitor.mesh,
-        font: textFont,
-        size: 0.16,
-        depth: 0.015
+        buildGeometry: (text) => createTextGeometry({ text, font: textFont, size: 0.16, depth: 0.015 }).geometry
     });
 
     const updated = createThreeText({
@@ -776,7 +773,7 @@ export async function runReveal({ fast = false } = {}) {
         introHooks.onIntroShown();
         intro.classList.remove('fade');
         intro.inert = false;
-        stopIntroHeartPreview = initIntroHeartPreview(heartTrigger);
+        resumeHeartPreview(heartTrigger);
 
         revealStarted = false;
     }
@@ -1086,8 +1083,7 @@ export async function runReveal({ fast = false } = {}) {
 
     renderer.compile(scene, camera);
     await overlaysDone;
-    stopIntroHeartPreview();
-    stopIntroHeartPreview = () => {};
+    stopHeartPreview();
 
     rafId = requestAnimationFrame(animate);
 

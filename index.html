@@ -28,12 +28,21 @@
     <script type="importmap">
         {
             "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js",
+                "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.min.js",
                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/"
             }
         }
     </script>
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js" crossorigin>
+    <!-- Precarga de lo que necesita el corazon 3D de la intro (js/heart-preview.js), asi no se
+         descubre en cascada. La escena completa (js/scene.js) se pide despues, en ocioso. -->
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.min.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/loaders/FontLoader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/geometries/TextGeometry.js" crossorigin>
+    <link rel="modulepreload" href="js/heart-preview.js">
+    <link rel="modulepreload" href="js/meshes.js">
+    <link rel="modulepreload" href="js/intro.js">
+    <link rel="modulepreload" href="js/motion.js">
+    <link rel="modulepreload" href="js/dom.js">
     <!-- Analitica: Umami en stats.jape.com.ar (sin cookies). data-domains evita contar las pruebas locales. -->
     <script defer src="https://stats.jape.com.ar/s.js" data-website-id="bedd0b38-bd8e-4edd-9d2b-f3fa1a60e616" data-domains="jape.com.ar"></script>
 </head>

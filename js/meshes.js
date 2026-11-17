@@ -21,17 +21,14 @@ export async function loadThreeTextFont() {
 }
 
 export function createThreeText(options) {
-    const {
-        text,
-        font,
-        size,
-        depth,
-        color,
-        align = 'center',
-        transparent = false,
-        opacity = 1
-    } = options;
+    const { color, transparent = false, opacity = 1 } = options;
+    const { geometry, width } = createTextGeometry(options);
+    const material = new THREE.MeshBasicMaterial({ color, transparent, opacity });
+    const mesh = new THREE.Mesh(geometry, material);
+    return { mesh, geometry, material, width };
+}
 
+export function createTextGeometry({ text, font, size, depth, align = 'center' }) {
     const geometry = new TextGeometry(text, {
         font,
         size,
@@ -48,10 +45,7 @@ export function createThreeText(options) {
     } else if (align === 'right') {
         geometry.translate(-width, 0, 0);
     }
-
-    const material = new THREE.MeshBasicMaterial({ color, transparent, opacity });
-    const mesh = new THREE.Mesh(geometry, material);
-    return { mesh, geometry, material, width };
+    return { geometry, width };
 }
 
 export function createHeartShape() {
