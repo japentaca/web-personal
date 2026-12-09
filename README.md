@@ -4,9 +4,11 @@ Sitio web personal estatico con una portada principal y recursos visuales livian
 
 ## Estructura
 
-- `index.html`: portada principal (solo HTML; carga `css/main.css` y `js/main.js`)
-- `css/main.css`: estilos de la portada
-- `js/`: modulos ES de la portada (Three.js desde jsDelivr via importmap)
+- `index.html`: portada principal estilo Geocities, sin 3D (carga `css/geocities.css` y `js/geocities.js`)
+- `index3D.html`: version 3D anterior (intro + escena cosmica; carga `css/main.css` y `js/main.js`)
+- `css/geocities.css` / `js/geocities.js`: estilos y logica de la portada Geocities (reusa `js/links.js`)
+- `css/main.css`: estilos de la version 3D
+- `js/`: modulos ES de la version 3D (Three.js desde jsDelivr via importmap)
   - `main.js`: punto de entrada; carga links, arranca la intro y conecta el corazon. No importa three de forma estatica: pide `heart-preview.js` enseguida y `scene.js` con `import()` en ocioso o al click
   - `dom.js`: referencias a elementos del DOM
   - `links.js`: carga y validacion de `assets/links.json`
@@ -25,7 +27,7 @@ Sitio web personal estatico con una portada principal y recursos visuales livian
 
 ## Deploy
 
-`deploy.ps1` (PowerShell 7) sube solo `index.html`, `css/`, `js/` y `assets/` (archivos versionados + nuevos no ignorados) a `/var/www/jape.com.ar` via tar + scp + ssh, sin borrar nada remoto, y normaliza permisos (755/644) en esas rutas.
+`deploy.ps1` (PowerShell 7) sube solo `index.html`, `index3D.html`, `css/`, `js/` y `assets/` (archivos versionados + nuevos no ignorados) a `/var/www/jape.com.ar` via tar + scp + ssh, sin borrar nada remoto, y normaliza permisos (755/644) en esas rutas.
 
 ```powershell
 ./deploy.ps1 -DryRun        # lista lo que se subiria, sin conectarse

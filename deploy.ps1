@@ -1,7 +1,7 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-    Sube el sitio (index.html, css/, js/, assets/) a jape.com.ar.
+    Sube el sitio (index.html, index3D.html, css/, js/, assets/) a jape.com.ar.
 
 .DESCRIPTION
     Arma la lista de archivos con git (versionados + nuevos no ignorados) limitada a
@@ -49,7 +49,7 @@ $repo = $PSScriptRoot
 Push-Location $repo
 try {
     # Rutas de primer nivel permitidas (lista explicita, nunca "todo").
-    [string[]]$include = if ($Only -eq 'links') { @('assets/links.json') } else { @('index.html', 'css', 'js', 'assets') }
+    [string[]]$include = if ($Only -eq 'links') { @('assets/links.json') } else { @('index.html', 'index3D.html', 'css', 'js', 'assets') }
 
     # Versionados + no versionados no ignorados; se filtran los borrados del working tree.
     $files = @(git ls-files --cached --others --exclude-standard -- $include)

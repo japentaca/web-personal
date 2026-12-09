@@ -1,0 +1,516 @@
+/* Portada estilo Geocities 1997 (index.html). Sin 3D: la version cosmica vive en index3D.html. */
+
+:root {
+    --cyan: #00ffff;
+    --magenta: #ff00ff;
+    --yellow: #ffff00;
+    --green: #00ff00;
+    --red: #ff0000;
+    --navy: #000080;
+    --gray95: #c0c0c0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: #ffffff;
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+    font-size: 16px;
+    line-height: 1.35;
+    /* Fondo de estrellas en mosaico, como el clasico stars.gif */
+    background-color: #000022;
+    background-image:
+        radial-gradient(1px 1px at 12px 18px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 70px 40px, #ffffaa 50%, transparent 51%),
+        radial-gradient(2px 2px at 110px 95px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 33px 120px, #aaffff 50%, transparent 51%),
+        radial-gradient(1px 1px at 140px 10px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 90px 140px, #ffaaff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 50px 75px, #fff 50%, transparent 51%);
+    background-size: 160px 160px;
+    cursor: crosshair;
+}
+
+a {
+    color: var(--yellow);
+}
+
+a:visited {
+    color: #ff99ff;
+}
+
+a:hover {
+    color: var(--red);
+    background: var(--yellow);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px dashed var(--magenta);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--yellow);
+    color: #000;
+    padding: 6px 10px;
+}
+
+.skip-link:focus {
+    left: 8px;
+    top: 8px;
+}
+
+.page {
+    width: min(960px, 100%);
+    margin: 0 auto;
+    padding: 12px 10px 30px;
+}
+
+.small {
+    font-size: 13px;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ===== Cabecera ===== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.header-heart {
+    flex: none;
+    image-rendering: pixelated;
+}
+
+.wordart {
+    margin: 0;
+    font-family: Impact, "Arial Black", "Comic Sans MS", sans-serif;
+    font-size: clamp(26px, 5.6vw, 54px);
+    letter-spacing: 1px;
+    line-height: 1.05;
+    background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #6666ff, #ff00ff, #ff0000);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(3px 3px 0 #000066) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+    animation: rainbowSlide 4s linear infinite;
+}
+
+@keyframes rainbowSlide {
+    to { background-position: 200% 0; }
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--cyan);
+    font-size: 15px;
+}
+
+.marquee-bar {
+    margin: 10px 0 0;
+    border: 3px ridge var(--gray95);
+    background: #000;
+    color: var(--green);
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    padding: 3px 0;
+}
+
+.rainbow-hr {
+    height: 6px;
+    border: 0;
+    margin: 12px 0;
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+}
+
+/* ===== Layout de dos columnas (tabla de 1997, hecha con grid) ===== */
+
+.layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+.box {
+    width: 100%;
+    margin: 0 0 12px;
+    border: 4px outset var(--gray95);
+    border-spacing: 0;
+    background: #000044;
+}
+
+.box th {
+    padding: 4px;
+    background: var(--navy);
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+    font-size: 14px;
+    text-align: left;
+}
+
+.box td {
+    padding: 8px;
+}
+
+.menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu li {
+    margin: 4px 0;
+}
+
+.menu li::before {
+    content: "► ";
+    color: var(--magenta);
+}
+
+.new {
+    display: inline-block;
+    padding: 0 3px;
+    background: var(--red);
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 700;
+    transform: rotate(-6deg);
+    animation: blink 0.8s steps(1) infinite;
+}
+
+/* Contador tipo odometro */
+.counter {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 2px inset var(--gray95);
+    background: #222;
+}
+
+.counter span {
+    display: inline-block;
+    width: 15px;
+    padding: 2px 0;
+    background: linear-gradient(180deg, #000 0%, #333 50%, #000 51%, #111 100%);
+    color: var(--green);
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 17px;
+    text-align: center;
+    text-shadow: 0 0 4px var(--green);
+}
+
+.poll label {
+    display: block;
+    font-size: 14px;
+}
+
+.btn95 {
+    margin-top: 6px;
+    padding: 3px 12px;
+    border: 2px outset #fff;
+    background: var(--gray95);
+    color: #000;
+    font-family: "MS Sans Serif", Tahoma, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn95:active {
+    border-style: inset;
+}
+
+.poll-result {
+    min-height: 1em;
+    color: var(--yellow);
+}
+
+.badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Botones de 88x31 */
+.badge {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 31px;
+    padding: 2px;
+    border: 1px solid #fff;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
+}
+
+.badge-netscape { background: linear-gradient(#003, #006); color: #9cf; border-color: #9cf; }
+.badge-ie { background: #fff; color: #00f; }
+.badge-notepad { background: #ffffcc; color: #000; }
+.badge-html { background: #ff6600; color: #fff; }
+
+/* ===== Contenido ===== */
+
+.content {
+    min-width: 0;
+    border: 4px ridge var(--magenta);
+    background: rgba(0, 0, 0, 0.78);
+    padding: 12px 16px;
+}
+
+.content section {
+    margin-bottom: 22px;
+}
+
+.welcome {
+    text-align: center;
+}
+
+.construction-text {
+    margin: 0 0 6px;
+    color: var(--red);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.construction-band {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    width: min(440px, 100%);
+    margin: 0 auto 10px;
+    border: 2px dashed var(--yellow);
+    background: repeating-linear-gradient(-45deg, #111 0 10px, #111 10px 20px, #f7d602 20px 30px, #f7d602 30px 40px);
+    color: #ff2a00;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    text-shadow: 1px 1px #000, -1px -1px #000;
+    padding: 6px 10px;
+}
+
+.construction-band > span {
+    padding: 1px 6px;
+    background: #000;
+}
+
+.worker {
+    display: inline-block;
+    animation: hammer 0.5s steps(2) infinite;
+}
+
+@keyframes hammer {
+    50% { transform: rotate(-18deg); }
+}
+
+.section-title {
+    margin: 0 0 12px;
+    color: var(--yellow);
+    font-size: 26px;
+    text-align: center;
+    text-shadow: 2px 2px 0 var(--red);
+}
+
+.projects:focus {
+    outline: none;
+}
+
+.category {
+    margin-bottom: 18px;
+}
+
+.category-title {
+    margin: 0 0 6px;
+    padding: 2px 8px;
+    border: 2px outset var(--cyan);
+    background: #004466;
+    color: var(--cyan);
+    font-size: 19px;
+}
+
+.category-title .folder {
+    margin-right: 4px;
+}
+
+.project-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    padding: 6px 4px;
+    border-bottom: 1px dotted #444;
+}
+
+.project:last-child {
+    border-bottom: 0;
+}
+
+.project-bullet {
+    color: var(--magenta);
+    animation: spinStar 3s linear infinite;
+    display: inline-block;
+    height: 1.2em;
+    width: 1.2em;
+    text-align: center;
+}
+
+@keyframes spinStar {
+    to { transform: rotate(360deg); }
+}
+
+.project-link {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.project-desc {
+    margin: 2px 0 0;
+    color: #dddddd;
+    font-size: 14px;
+}
+
+.project .new {
+    margin-left: 6px;
+}
+
+.loading {
+    text-align: center;
+    color: var(--green);
+}
+
+.load-error {
+    color: var(--red);
+    text-align: center;
+}
+
+.blink {
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Bebe bailarin: fondo negro del video + mix-blend screen = sin recuadro, como un GIF transparente */
+.baby {
+    text-align: center;
+}
+
+.baby-stage video {
+    display: block;
+    width: min(260px, 70%);
+    margin: 0 auto;
+    mix-blend-mode: screen;
+}
+
+.webring-table {
+    width: 100%;
+    border: 3px double var(--yellow);
+    border-spacing: 0;
+    background: #330033;
+    text-align: center;
+}
+
+.webring-table td {
+    padding: 8px 4px;
+    font-size: 14px;
+}
+
+.webring-name {
+    color: var(--yellow);
+}
+
+.guestbook {
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    color: #cccccc;
+}
+
+.footer p {
+    margin: 4px 0;
+}
+
+/* Estela de chispitas del cursor */
+.sparkle {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    font-size: 14px;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    animation: sparkleFall 800ms ease-out forwards;
+}
+
+@keyframes sparkleFall {
+    to {
+        opacity: 0;
+        transform: translate(-50%, 20px) scale(0.4);
+    }
+}
+
+@media (max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        order: -1;
+        padding: 10px;
+    }
+
+    .header-heart {
+        width: 48px;
+        height: 48px;
+    }
+
+    .badges {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}

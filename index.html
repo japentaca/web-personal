@@ -6,101 +6,159 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23ff7b7b'/%3E%3Cstop offset='1' stop-color='%23d10000'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 57C24 49 7 35 7 21C7 13 13 7 21 7c4.5 0 8.5 2.1 11 5.4C34.5 9.1 38.5 7 43 7c8 0 14 6 14 14c0 14-17 28-25 36z'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <title>Jape's web portal</title>
-    <meta name="description" content="Portal personal estilo 1997: contador de visitas, página en construcción y un corazón que abre un cosmos 3D lleno de experimentos y jueguitos web.">
+    <meta name="description" content="Portal personal estilo Geocities 1997: contador de visitas, página en construcción, bebé bailarín y todos los experimentos, jueguitos y música generativa de Jape.">
     <link rel="canonical" href="https://jape.com.ar/">
-    <meta name="theme-color" content="#050013">
+    <meta name="theme-color" content="#000033">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Jape's web portal">
     <meta property="og:title" content="Jape's web portal">
-    <meta property="og:description" content="Portal personal estilo 1997: contador de visitas, página en construcción y un corazón que abre un cosmos 3D lleno de experimentos y jueguitos web.">
+    <meta property="og:description" content="Portal personal estilo Geocities 1997: contador de visitas, página en construcción, bebé bailarín y todos los experimentos, jueguitos y música generativa de Jape.">
     <meta property="og:url" content="https://jape.com.ar/">
     <meta property="og:image" content="https://jape.com.ar/assets/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Página retro «Bienvenidos a mi portal web» flotando en el espacio, con carteles hacia los proyectos: Pong Wars, Caminantes, Looper y más.">
+    <meta property="og:image:alt" content="Página retro «Bienvenidos a mi portal web» con enlaces a los proyectos: Pong Wars, Caminantes, Looper y más.">
     <meta property="og:locale" content="es_AR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jape's web portal">
-    <meta name="twitter:description" content="Portal personal estilo 1997: contador de visitas, página en construcción y un corazón que abre un cosmos 3D lleno de experimentos y jueguitos web.">
+    <meta name="twitter:description" content="Portal personal estilo Geocities 1997: contador de visitas, página en construcción, bebé bailarín y todos los experimentos, jueguitos y música generativa de Jape.">
     <meta name="twitter:image" content="https://jape.com.ar/assets/og.jpg">
-    <meta name="twitter:image:alt" content="Página retro «Bienvenidos a mi portal web» flotando en el espacio, con carteles hacia los proyectos: Pong Wars, Caminantes, Looper y más.">
-    <link rel="stylesheet" href="css/main.css">
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.min.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/"
-            }
-        }
-    </script>
-    <!-- Precarga de lo que necesita el corazon 3D de la intro (js/heart-preview.js), asi no se
-         descubre en cascada. La escena completa (js/scene.js) se pide despues, en ocioso. -->
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.min.js" crossorigin>
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/loaders/FontLoader.js" crossorigin>
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/geometries/TextGeometry.js" crossorigin>
-    <link rel="modulepreload" href="js/heart-preview.js">
-    <link rel="modulepreload" href="js/meshes.js">
-    <link rel="modulepreload" href="js/intro.js">
-    <link rel="modulepreload" href="js/motion.js">
-    <link rel="modulepreload" href="js/dom.js">
+    <link rel="stylesheet" href="css/geocities.css">
     <!-- Analitica: Umami en stats.jape.com.ar (sin cookies). data-domains evita contar las pruebas locales. -->
     <script defer src="https://stats.jape.com.ar/s.js" data-website-id="bedd0b38-bd8e-4edd-9d2b-f3fa1a60e616" data-domains="jape.com.ar"></script>
 </head>
 <body>
-    <a id="skipLink" class="skip-link" href="#proyectos" hidden>Saltar a los enlaces</a>
-    <div id="intro">
-        <canvas id="matrixRain" aria-hidden="true"></canvas>
-        <div>
-            <section id="retro-page" aria-label="Retro HTML a capturar en canvas">
-                <div class="panel">
-                    <h1>Bienvenidos a mi portal web</h1>
-                    <div class="visitor-counter">Usted es el visitante nro: <span id="visitorCount"></span></div>
-                    <p>Última actualización: 12 de Agosto de 1997</p>
-                    <p class="blink">Página en construcción!</p>
-                    <div class="under-construction-deluxe">[!] UNDER CONSTRUCTION [!] &nbsp; obreros pixel trabajando...</div>
-                    <canvas id="heartTrigger" class="heart-preview" role="button" tabindex="0" aria-label="Activar modo cósmico"></canvas>
-                
-                    <div class="marquee">
-                        <marquee>Bienvenidos a mi web personal. Espero que disfrute la estadía.</marquee>
-                    </div>
-                    <p>Para mejorar su experiencia use Netscape Navigator.</p>
-                </div>
-            </section>
-            <div class="reveal-note">Haz click en el corazón para activar el modo cósmico</div>
-            <noscript><p class="noscript-note">Esta página necesita JavaScript para mostrar los enlaces a los proyectos.</p></noscript>
-        </div>
-    </div>
+    <a class="skip-link" href="#proyectos">Saltar a los proyectos</a>
 
-    <!-- Version HTML de los carteles 3D (teclado, lectores de pantalla, buscadores y sin WebGL).
-         Se llena desde assets/links.json (js/links-nav.js). -->
-    <nav id="proyectos" class="links-nav" aria-label="Proyectos" tabindex="-1" hidden>
-        <h2 class="links-nav-title">Proyectos</h2>
-        <ul id="linksNavList" class="links-nav-list"></ul>
-        <button id="linksNavClose" class="links-nav-close" type="button">[X] Cerrar (Esc)</button>
-    </nav>
-
-    <div id="scene" aria-hidden="true"></div>
-    <div id="dialupOverlay" aria-hidden="true">
-        <div class="dialup-box">
-            <div id="dialupText">Conectando a JapeNet 56k...</div>
-            <div class="dialup-progress" aria-hidden="true">
-                <div id="dialupFill" class="dialup-progress-fill"></div>
+    <div class="page">
+        <!-- ===== CABECERA ===== -->
+        <header class="header">
+            <img class="header-heart" src="assets/jape.com.ar/heart-animation2.gif" alt="" width="90" height="90">
+            <div class="header-text">
+                <h1 class="wordart">Bienvenidos a mi portal web</h1>
+                <p class="subtitle">~*~ La página personal de <b>Jape</b> en la Super Autopista de la Información ~*~</p>
             </div>
+            <img class="header-heart" src="assets/jape.com.ar/heart-animation2.gif" alt="" width="90" height="90">
+        </header>
+
+        <div class="marquee-bar" aria-hidden="true">
+            <marquee scrollamount="5">
+                ★ Bienvenidos a mi web personal ★ Espero que disfrute la estadía ★ Agregue esta página a sus Favoritos ★ No se olvide de firmar el libro de visitas ★
+            </marquee>
         </div>
-    </div>
-    <div id="transitionOverlay" aria-hidden="true">
-        <div id="starBurst" class="star-burst"></div>
-        <div id="irisRing" class="iris-ring"></div>
-    </div>
-    <div id="cursorTrailLayer" aria-hidden="true"></div>
-    <div id="lensFlare" class="lens-flare" aria-hidden="true"></div>
 
-    <script>
-        window.visitorCountValue = Math.floor(Math.random() * 1000000) + 1000000;
-        const counter = document.getElementById('visitorCount');
-        counter.textContent = window.visitorCountValue.toLocaleString('es-AR');
-    </script>
+        <hr class="rainbow-hr">
 
-    <script type="module" src="js/main.js"></script>
+        <div class="layout">
+            <!-- ===== BARRA LATERAL ===== -->
+            <aside class="sidebar">
+                <table class="box" role="presentation">
+                    <tr><th>~ MENÚ ~</th></tr>
+                    <tr><td>
+                        <ul class="menu">
+                            <li><a href="#inicio">Inicio</a></li>
+                            <li><a href="#proyectos">Proyectos</a></li>
+                            <li><a href="#bebe">El bebé</a></li>
+                            <li><a href="#webring">Webring</a></li>
+                            <li><a href="index3D.html">Versión 3D</a> <span class="new">¡NUEVO!</span></li>
+                        </ul>
+                    </td></tr>
+                </table>
+
+                <table class="box" role="presentation">
+                    <tr><th>Visitas</th></tr>
+                    <tr><td class="center">
+                        <div class="counter" id="counter" aria-live="off"></div>
+                        <p class="small">visitantes desde el 12/08/1997</p>
+                    </td></tr>
+                </table>
+
+                <table class="box" role="presentation">
+                    <tr><th>Encuesta</th></tr>
+                    <tr><td>
+                        <form class="poll" id="poll">
+                            <p class="small">¿Qué le parece mi página?</p>
+                            <label><input type="radio" name="voto" value="genial"> ¡Genial!</label>
+                            <label><input type="radio" name="voto" value="buena"> Muy buena</label>
+                            <label><input type="radio" name="voto" value="dialup"> Tarda en cargar</label>
+                            <button type="submit" class="btn95">Votar</button>
+                            <p class="small poll-result" id="pollResult" role="status"></p>
+                        </form>
+                    </td></tr>
+                </table>
+
+                <div class="badges">
+                    <span class="badge badge-netscape">Netscape Now! 3.0</span>
+                    <span class="badge badge-ie">Mejor vista a 800x600</span>
+                    <span class="badge badge-notepad">Hecho con Bloc de Notas</span>
+                    <span class="badge badge-html">HTML 3.2</span>
+                </div>
+            </aside>
+
+            <!-- ===== CONTENIDO ===== -->
+            <main class="content" id="inicio">
+                <section class="welcome">
+                    <p class="blink construction-text">¡Página en construcción!</p>
+                    <div class="construction-band" aria-hidden="true">
+                        <span>[!] UNDER CONSTRUCTION [!]</span>
+                        <span class="worker">⛏ obreros pixel trabajando...</span>
+                    </div>
+                    <p>
+                        Hola, soy <b>Jape</b>. Bienvenido/a a mi rincón de la <i>World Wide Web</i>.
+                        Acá vas a encontrar mis <font color="#ffff00">experimentos</font>,
+                        <font color="#00ff00">jueguitos</font> y
+                        <font color="#ff66ff">música generativa</font>. ¡Pasá y ponete cómodo!
+                    </p>
+                    <p class="small">Última actualización: 12 de Agosto de 1997</p>
+                </section>
+
+                <section id="proyectos" class="projects" tabindex="-1">
+                    <h2 class="section-title"><span aria-hidden="true">✦</span> Mis Proyectos <span aria-hidden="true">✦</span></h2>
+                    <div id="projectList">
+                        <p class="loading blink">Cargando enlaces... por favor espere...</p>
+                    </div>
+                    <noscript><p class="small">Esta página necesita JavaScript para mostrar los enlaces a los proyectos.</p></noscript>
+                </section>
+
+                <section id="bebe" class="baby">
+                    <h2 class="section-title">El bebé bailarín</h2>
+                    <div class="baby-stage">
+                        <video src="assets/video/dancing-baby.mp4" autoplay muted loop playsinline aria-label="Bebé bailarín en 3D, un clásico de los 90"></video>
+                    </div>
+                    <p class="small">(Si no lo ves bailando, actualizá tu plug-in de QuickTime)</p>
+                </section>
+
+                <section id="webring" class="webring">
+                    <table class="webring-table" role="presentation">
+                        <tr>
+                            <td><a href="#" id="ringPrev">&lt;&lt; Anterior</a></td>
+                            <td class="webring-name">
+                                <b>WebRing de Experimentos JAPE</b><br>
+                                <a href="#" id="ringRandom">[ Al azar ]</a>
+                            </td>
+                            <td><a href="#" id="ringNext">Siguiente &gt;&gt;</a></td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section class="guestbook">
+                    <p>
+                        <span class="blink">✉</span> <b>Libro de visitas:</b>
+                        <span class="small">firmalo pronto (cuando terminen los obreros).</span>
+                    </p>
+                    <p class="small">¿Querés lo moderno? Probá la <a href="index3D.html">versión 3D del portal</a>.</p>
+                </section>
+            </main>
+        </div>
+
+        <hr class="rainbow-hr">
+
+        <footer class="footer">
+            <p>Para mejorar su experiencia use <b>Netscape Navigator</b>.</p>
+            <p class="small">© 1997-2026 Jape · Hecho a mano con mucho &lt;3 y un módem de 56k</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/geocities.js"></script>
 </body>
 </html>
