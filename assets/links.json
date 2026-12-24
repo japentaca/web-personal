@@ -54,6 +54,12 @@
     "link": "https://jape.com.ar/proyectos/pinball/?calidad=1"
   },
   {
+    "text": "Penetrator 3D",
+    "category": "Juegos",
+    "description": "Clon del Penetrator de ZX Spectrum (1982) en verde neón: cinco sectores de cavernas, radares y misiles, con editor de niveles. Se juega también en el celular.",
+    "link": "https://jape.com.ar/proyectos/penetrator-3d/"
+  },
+  {
     "text": "Caminantes",
     "category": "Simulaciones",
     "description": "Bípedos con locomoción procedural. Un mundo NPCs playMobil. Realmente pasan cosas !",
